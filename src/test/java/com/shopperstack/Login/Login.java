@@ -29,8 +29,8 @@ public class Login extends BaseAPIClass {
 		JSONUtility jsonLib = new JSONUtility();
 		boolean emailVerification = jsonLib.verifyDataInResponse(resp,"$.data.email" , flib.readData("email"));
 		Assert.assertTrue(emailVerification, "not verified");
-		String token = jsonLib.getDataOnJsonPath(resp, "$.data.jwtToken");
-		int id = jsonLib.getDataOnJsonPath(resp, "$.data.userId");
+		String token = jsonLib.getDataOnJsonPath(resp, "data.jwtToken");
+		int id = jsonLib.getDataOnJsonPath(resp, "data.userId");
 		shopperId = id;
 		jwtToken = token;
 		System.out.println(jwtToken);
